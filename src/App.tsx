@@ -29,8 +29,6 @@ import VerifyEmailPage from "./pages/VerifyEmailPage";
 import VerifyOtpPage from "./pages/VerifyOtpPage";
 import PayInvoice from "./pages/PayInvoice";
 import QuoteAcceptancePage from "./pages/QuoteAcceptancePage";
-import SocialHubStandalone from "./pages/social/SocialHubStandalone";
-import WebsiteBuilderStandalone from "./pages/WebsiteBuilderStandalone";
 import MTNPortalPage from "./pages/MTNPortalPage";
 import MTNDashboard from "./pages/MTNDashboard";
 import NexoPortalPage from "./pages/NexoPortalPage";
@@ -102,13 +100,15 @@ const App = () => (
               <Route path="/reset-password" element={<ResetPasswordPage />} />
               <Route path="/set-password" element={<SetPasswordPage />} />
               <Route path="/pricing" element={<Navigate to="/" replace />} />
-              <Route path="/dashboard/social" element={<Navigate to="/social-hub" replace />} />
-              <Route path="/dashboard/social/*" element={<Navigate to="/social-hub" replace />} />
-              <Route path="/dashboard/website" element={<Navigate to="/website-builder" replace />} />
-              <Route path="/dashboard/website/*" element={<Navigate to="/website-builder" replace />} />
+              <Route path="/dashboard/social" element={<Navigate to="/dashboard" replace />} />
+              <Route path="/dashboard/social/*" element={<Navigate to="/dashboard" replace />} />
+              <Route path="/dashboard/website" element={<Navigate to="/dashboard" replace />} />
+              <Route path="/dashboard/website/*" element={<Navigate to="/dashboard" replace />} />
+              <Route path="/social-hub" element={<Navigate to="/dashboard" replace />} />
+              <Route path="/social-hub/*" element={<Navigate to="/dashboard" replace />} />
+              <Route path="/website-builder" element={<Navigate to="/dashboard" replace />} />
+              <Route path="/website-builder/*" element={<Navigate to="/dashboard" replace />} />
               <Route path="/dashboard/*" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
-              <Route path="/social-hub/*" element={<ProtectedRoute><SocialHubStandalone /></ProtectedRoute>} />
-              <Route path="/website-builder/*" element={<ProtectedRoute><WebsiteBuilderStandalone /></ProtectedRoute>} />
               <Route path="/partner" element={<ProtectedRoute><ResellerPortal /></ProtectedRoute>} />
               <Route path="/admin/*" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
               <Route path="/franchise/*" element={<FranchiseRoute><FranchiseDashboard /></FranchiseRoute>} />

@@ -6,16 +6,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
-import { ArrowRight, Eye, EyeOff, Globe, FileText, Users, Wallet, Smartphone, Headphones } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, FileText, Users, Wallet, Headphones } from "lucide-react";
 
 const BG_IMAGE = "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1400";
 
 const features = [
-  { icon: Globe,       label: "AI Website Builder",    desc: "Go live in minutes" },
   { icon: FileText,    label: "Invoicing & Quotes",    desc: "7 professional templates" },
   { icon: Wallet,      label: "Financial Tracking",    desc: "Income & expense management" },
   { icon: Users,       label: "Client Management",     desc: "Full CRM built-in" },
-  { icon: Smartphone,  label: "Design Studio",          desc: "Schedule & publish posts" },
   { icon: Headphones,  label: "Payroll Management",    desc: "Salaries & payslips" },
 ];
 
@@ -103,7 +101,7 @@ export default function LoginPage() {
               Grow your business<br />with confidence
             </h1>
             <p className="text-white/60 text-lg leading-relaxed max-w-md">
-              Manage invoices, payroll, your website, clients, and social media — all from a single powerful dashboard built for South African SMMEs.
+              Manage invoices, payroll, clients, and finances — all from a single powerful dashboard built for South African SMMEs.
             </p>
           </div>
 

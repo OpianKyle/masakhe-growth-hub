@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
-  TrendingUp, TrendingDown, DollarSign, Receipt, Globe, Smartphone,
+  TrendingUp, TrendingDown, DollarSign, Receipt,
   ArrowUpRight, ArrowDownRight, Wallet, CheckCircle2,
   AlertCircle, FileText, BarChart3, BookOpen, HandCoins,
   Send, Handshake, Phone, Loader2, Star,
@@ -144,16 +144,12 @@ export default function DashboardOverview() {
   }
 
   const MODULE_OVERVIEW = [
-    { code: "web_builder", label: "Web Builder", color: "from-sky-500 to-emerald-500", bg: "from-sky-50 to-emerald-50 dark:from-sky-950/30 dark:to-emerald-950/30", border: "border-sky-200 dark:border-sky-800" },
-    { code: "social_biz", label: "Design Studio", color: "from-violet-500 to-fuchsia-500", bg: "from-violet-50 to-fuchsia-50 dark:from-violet-950/30 dark:to-fuchsia-950/30", border: "border-violet-200 dark:border-violet-800" },
     { code: "transactions_ops", label: "Transactions", color: "from-emerald-500 to-teal-500", bg: "from-emerald-50 to-teal-50 dark:from-emerald-950/30 dark:to-teal-950/30", border: "border-emerald-200 dark:border-emerald-800" },
     { code: "people_hr", label: "Human Capital", color: "from-amber-500 to-orange-500", bg: "from-amber-50 to-orange-50 dark:from-amber-950/30 dark:to-orange-950/30", border: "border-amber-200 dark:border-amber-800" },
   ];
 
   const k = data?.kpis;
   const hasFinanceData = (k?.ledgerCount || 0) > 0;
-  const hasInvoices = (k?.totalInvoices || 0) > 0;
-  const hasSocial = (k?.socialPosts || 0) > 0;
 
   // ── Gamification computations ────────────────────────────────────────────
   const ACHIEVEMENTS = [
@@ -161,9 +157,6 @@ export default function DashboardOverview() {
     { key: "verified",      label: "Verified",          desc: "Verify your email address",          icon: CheckCircle2, grad: "from-blue-500 to-indigo-500",   unlocked: !!user?.email_verified || user?.role === 'admin' },
     { key: "finance",       label: "Money Tracker",     desc: "Log your first transaction",         icon: TrendingUp,   grad: "from-green-500 to-emerald-500", unlocked: (k?.ledgerCount || 0) >= 1 },
     { key: "invoice",       label: "Invoice Pioneer",   desc: "Create your first invoice",          icon: Receipt,      grad: "from-blue-500 to-sky-500",      unlocked: (k?.totalInvoices || 0) >= 1 },
-    { key: "website",       label: "Website Live",      desc: "Publish your website",               icon: Globe,        grad: "from-sky-500 to-cyan-500",      unlocked: !!k?.websitePublished },
-    { key: "social_acct",   label: "Connected",         desc: "Connect a social media account",     icon: Smartphone,   grad: "from-violet-500 to-purple-500", unlocked: (k?.socialConnected || 0) >= 1 },
-    { key: "social_post",   label: "Social Buzz",       desc: "Publish your first social post",     icon: Zap,          grad: "from-pink-500 to-rose-500",     unlocked: (k?.socialPosts || 0) >= 1 },
     { key: "client",        label: "Client Champion",   desc: "Add your first client",              icon: Users,        grad: "from-amber-500 to-orange-500",  unlocked: (k?.clientCount || 0) >= 1 },
     { key: "employee",      label: "Payroll Ready",     desc: "Add your first employee",            icon: Banknote,     grad: "from-red-500 to-rose-500",      unlocked: (k?.employeeCount || 0) >= 1 },
     { key: "revenue",       label: "Revenue Maker",     desc: "Record income this month",           icon: Trophy,       grad: "from-yellow-400 to-amber-500",  unlocked: (k?.revenueThisMonth || 0) > 0 },
@@ -174,9 +167,7 @@ export default function DashboardOverview() {
     { label: "Verify your email address",    done: !!user?.email_verified || user?.role === 'admin', path: "#", cta: "Verify Email" },
     { label: "Log your first transaction",   done: (k?.ledgerCount || 0) >= 1,       path: "/dashboard/finance",   cta: "Add Finance Entry" },
     { label: "Create your first invoice",    done: (k?.totalInvoices || 0) >= 1,     path: "/dashboard/invoices",  cta: "Create Invoice" },
-    { label: "Publish your website",         done: !!k?.websitePublished,            path: "/website-builder",     cta: "Build Website" },
     { label: "Add your first client",        done: (k?.clientCount || 0) >= 1,       path: "/dashboard/clients",   cta: "Add Client" },
-    { label: "Connect a social account",     done: (k?.socialConnected || 0) >= 1,   path: "/dashboard/social",    cta: "Connect Social" },
   ];
 
   const unlockedCount = ACHIEVEMENTS.filter(a => a.unlocked).length;
@@ -184,15 +175,13 @@ export default function DashboardOverview() {
   const checklistPct = Math.round((checklistDone / CHECKLIST.length) * 100);
 
   const scorePoints = [
-    !!user?.business_name ? 10 : 0,
+    !!user?.business_name ? 15 : 0,
     !!user?.email_verified ? 10 : 0,
     (k?.ledgerCount || 0) >= 1 ? 15 : 0,
     (k?.totalInvoices || 0) >= 1 ? 15 : 0,
-    k?.websitePublished ? 15 : 0,
-    (k?.socialConnected || 0) >= 1 ? 10 : 0,
-    (k?.socialPosts || 0) >= 1 ? 10 : 0,
-    (k?.clientCount || 0) >= 1 ? 10 : 0,
-    (k?.employeeCount || 0) >= 1 ? 5 : 0,
+    (k?.clientCount || 0) >= 1 ? 15 : 0,
+    (k?.employeeCount || 0) >= 1 ? 10 : 0,
+    (k?.revenueThisMonth || 0) > 0 ? 20 : 0,
   ];
   const growthScore = scorePoints.reduce((a, b) => a + b, 0);
 
@@ -237,15 +226,6 @@ export default function DashboardOverview() {
       positive: true,
       link: "/dashboard/invoices",
     },
-    {
-      icon: Smartphone,
-      gradient: "from-violet-500 to-purple-600",
-      label: "Social Posts",
-      value: String(k?.socialPosts || 0),
-      change: `${k?.socialConnected || 0} accounts`,
-      positive: (k?.socialConnected || 0) > 0,
-      link: "/dashboard/social",
-    },
   ];
 
   const QUICK_NAV = [
@@ -254,9 +234,7 @@ export default function DashboardOverview() {
     { label: "Clients",   icon: Users,         path: "/dashboard/clients",    grad: "from-violet-500 to-purple-500",  desc: "Manage clients" },
     { label: "Inventory", icon: Package,       path: "/dashboard/inventory",  grad: "from-orange-500 to-amber-500",   desc: "Stock control" },
     { label: "Payroll",   icon: Banknote,      path: "/dashboard/payroll",    grad: "from-sky-500 to-blue-500",       desc: "Salaries & PAYE" },
-    { label: "Design Studio", icon: Smartphone, path: "/dashboard/social",     grad: "from-pink-500 to-rose-500",      desc: "Posts & campaigns" },
     { label: "Leave",     icon: CalendarDays,  path: "/dashboard/leave",      grad: "from-teal-500 to-cyan-500",      desc: "HR & leave" },
-    { label: "Website",   icon: Globe,         path: "/website-builder",      grad: "from-sky-500 to-emerald-500",    desc: "Build & publish" },
   ];
 
   return (
@@ -672,28 +650,6 @@ export default function DashboardOverview() {
           )}
         </div>
 
-        {/* Social posts chart */}
-        {hasSocial && data?.socialPostsByDay && data.socialPostsByDay.length > 0 && (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
-            className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl p-6 shadow-sm">
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-1 flex items-center gap-2">
-              <Smartphone className="h-5 w-5 text-violet-500" /> Design Studio Activity
-            </h3>
-            <p className="text-xs text-gray-500 mb-4">Published posts per day (last 14 days)</p>
-            <div className="h-48">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={data.socialPostsByDay}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                  <XAxis dataKey="day" tick={{ fontSize: 11 }} />
-                  <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
-                  <Tooltip />
-                  <Bar dataKey="count" fill="#7c3aed" radius={[4, 4, 0, 0]} name="Posts" />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </motion.div>
-        )}
-
         {/* Recent activity + side panels */}
         <div className="grid lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl p-6 shadow-sm">
@@ -730,7 +686,6 @@ export default function DashboardOverview() {
               <h3 className="text-sm font-bold text-gray-700 dark:text-gray-300 mb-3">Quick Actions</h3>
               <div className="grid grid-cols-2 gap-2.5">
                 {[
-                  { icon: Globe,      label: "Website",  grad: "from-sky-500 to-emerald-500",  path: "/website-builder" },
                   { icon: Receipt,    label: "Invoice",  grad: "from-blue-500 to-indigo-500",   path: "/dashboard/invoices" },
                   { icon: Wallet,     label: "Finance",  grad: "from-emerald-500 to-teal-500",  path: "/dashboard/finance" },
                   { icon: BookOpen,   label: "Biz Plan", grad: "from-amber-500 to-orange-500",  path: "/dashboard/business-plan" },
@@ -750,10 +705,8 @@ export default function DashboardOverview() {
             <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl p-5 shadow-sm">
               <h3 className="text-sm font-bold text-gray-700 dark:text-gray-300 mb-3">Business Status</h3>
               <div className="space-y-2.5">
-                <StatusRow label="Website"           ok={k?.websitePublished}          detail={k?.websitePublished ? "Published" : "Not published"} />
                 <StatusRow label="Financial Records" ok={(k?.ledgerCount||0) >= 10}    detail={`${k?.ledgerCount||0} entries`} />
                 <StatusRow label="Invoices"          ok={(k?.totalInvoices||0) >= 1}   detail={`${k?.totalInvoices||0} created`} />
-                <StatusRow label="Design Studio"     ok={(k?.socialConnected||0) >= 1} detail={`${k?.socialConnected||0} accounts`} />
               </div>
             </div>
           </div>

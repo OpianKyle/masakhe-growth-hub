@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
 import {
-  Eye, EyeOff, Globe, FileText, Users, Wallet, Smartphone,
+  Eye, EyeOff, FileText, Users, Wallet,
   CheckCircle2, ArrowRight, Loader2, Building2, CreditCard,
   BarChart3, Headphones, Shield,
 } from "lucide-react";
@@ -15,11 +15,9 @@ const MTN_YELLOW = "#FFCC00";
 const MTN_DARK   = "#1a1a1a";
 
 const features = [
-  { icon: Globe,       label: "AI Website Builder",   desc: "Professional website for your MTN store" },
   { icon: FileText,    label: "Invoicing & Quotes",   desc: "Send professional quotes in minutes" },
   { icon: Wallet,      label: "Financial Tracking",   desc: "Track income, expenses & cash flow" },
   { icon: Users,       label: "Client Management",    desc: "Full CRM — contacts, notes & deals" },
-  { icon: Smartphone,  label: "Design Studio",         desc: "Schedule posts across all platforms" },
   { icon: CreditCard,  label: "Payroll Management",   desc: "Auto-calculate salaries & payslips" },
   { icon: BarChart3,   label: "Business Analytics",   desc: "Real-time reports & insights" },
   { icon: Shield,      label: "POPIA Compliance",     desc: "Stay compliant with SA regulations" },

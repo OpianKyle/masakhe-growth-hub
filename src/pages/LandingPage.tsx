@@ -2,11 +2,11 @@ import { Helmet } from "react-helmet-async";
 import { useState } from "react";
 import { motion, type Easing } from "framer-motion";
 import {
-  ArrowRight, Globe, Smartphone, BarChart3, FileText, Shield,
+  ArrowRight, Globe, BarChart3, FileText, Shield,
   Megaphone, Check, Headphones, Users, Zap, Lock, Wallet,
   Fingerprint, Tag, Building2, AlertTriangle, CreditCard,
   PiggyBank, BadgeCheck, Award, MapPin, Mail, MessageSquare, Send,
-  Handshake, Phone, Play, Sparkles, X
+  Phone, Play, Sparkles, X
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -24,9 +24,6 @@ const fadeUp = {
 };
 
 const modules = [
-  { icon: Globe, title: "Website Builder", description: "Build a professional business website with our easy drag-and-drop builder. No coding required.", tag: "Online presence" },
-  { icon: Smartphone, title: "Social Media Hub", description: "Design social posts from scratch or use ready-made templates in your dashboard.", tag: "Marketing" },
-  { icon: Handshake, title: "Biz Connect", description: "Post and schedule LinkedIn updates on different topics to grow your professional presence.", tag: "Networking" },
   { icon: Wallet, title: "Income & Expenses", description: "Track every rand coming in and going out with clear cash-flow reporting.", tag: "Finance" },
   { icon: FileText, title: "Quotes & Invoices", description: "Generate professional quotes and invoices in seconds and follow up with customers.", tag: "Finance" },
   { icon: Headphones, title: "Payroll, Leave & HR", description: "Manage employee records, process payroll, and keep employee data organised.", tag: "People" },
@@ -46,7 +43,7 @@ const benefits = [
 
 const howItWorks = [
   { step: "01", title: "Create a Free Account", desc: "Register at Masakhe and get access to the platform without a trial or credit card.", icon: Lock },
-  { step: "02", title: "Set Up Your Business", desc: "Add your business details, build your website, configure invoicing, and add your clients.", icon: Building2 },
+  { step: "02", title: "Set Up Your Business", desc: "Add your business details, configure invoicing, and organise your clients.", icon: Building2 },
   { step: "03", title: "Start Growing", desc: "Run your business from one dashboard and keep building toward your goals.", icon: Zap },
 ];
 
@@ -76,7 +73,7 @@ export default function LandingPage() {
     const answer = normalized.includes("price") || normalized.includes("cost") || normalized.includes("subscription") || normalized.includes("trial")
       ? "Core Masakhe platform features are available without a subscription or trial. Payments your business collects from its own customers are separate."
       : normalized.includes("feature") || normalized.includes("module") || normalized.includes("include")
-        ? "The platform includes Website Builder, Social Media Hub, Biz Connect, Income & Expenses, Quotes & Invoices, Payroll, Leave & HR, Clients, Campaign Builder, and the Partner Program."
+        ? "The platform includes Income & Expenses, Quotes & Invoices, Payroll, Leave & HR, Clients, Campaign Builder, and the Partner Program."
         : normalized.includes("register") || normalized.includes("start") || normalized.includes("account")
           ? "You can create an account using the Register Free button. Follow the steps to add your business details and start using the platform."
           : "For more help, email hello@masakhegroup.co.za or call +27 (0)81 038 3955.";
@@ -112,11 +109,11 @@ export default function LandingPage() {
     <div className="min-h-screen bg-white font-sans">
       <Helmet>
         <title>Masakhe | South African SMME Business Platform</title>
-        <meta name="description" content="Run your South African SMME with free business tools for websites, social media, invoicing, payroll, clients, campaigns, and more." />
-        <meta name="keywords" content="SMME South Africa, invoicing, payroll, website builder, social media, small business platform, Masakhe" />
+        <meta name="description" content="Run your South African SMME with free business tools for invoicing, payroll, clients, campaigns, and more." />
+        <meta name="keywords" content="SMME South Africa, invoicing, payroll, small business platform, Masakhe" />
         <link rel="canonical" href="https://masakheportal.co.za/" />
         <meta property="og:title" content="Masakhe | South African SMME Business Platform" />
-        <meta property="og:description" content="Free business tools for South African SMMEs: websites, social media, invoicing, payroll, clients, campaigns, and more." />
+        <meta property="og:description" content="Free business tools for South African SMMEs: invoicing, payroll, clients, campaigns, and more." />
         <meta property="og:url" content="https://masakheportal.co.za/" />
         <meta property="og:type" content="website" />
         <meta name="twitter:title" content="Masakhe | South Africa's SMME Business Platform" />
@@ -240,7 +237,7 @@ export default function LandingPage() {
               The Masakhe SME BUILDER is a cloud-based platform built for small businesses. It brings essential business tools together in one easy-to-navigate dashboard.
             </p>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
-              From building your website to managing payroll, creating funding proposals, and tracking clients, the platform is designed to help you manage your business in one place.
+              From managing payroll and creating funding proposals to tracking clients, the platform is designed to help you run your business in one place.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link to="/register">
@@ -276,7 +273,7 @@ export default function LandingPage() {
                 Everything to Run Your Business
               </h2>
               <p className="text-slate-500 mt-5 text-lg leading-relaxed">
-                Nine powerful modules — all in one platform. No switching between apps or extra subscriptions.
+                Six practical modules — all in one platform. No switching between apps or extra subscriptions.
               </p>
               <Link to="/register" className="mt-8 inline-block">
                 <Button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold h-11 px-6">
@@ -335,7 +332,7 @@ export default function LandingPage() {
           </div>
           <div className="grid grid-cols-2 gap-3">
             {[
-              { value: "9", label: "Business Modules" },
+              { value: "6", label: "Business Modules" },
               { value: "Free", label: "Core Platform Access" },
               { value: "1", label: "All-in-One Platform" },
               { value: "24/7", label: "Cloud Access" },

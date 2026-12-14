@@ -90,8 +90,6 @@ const QUESTIONS: QuestionnaireQuestion[] = [
     title: "Which tool would you like to start with?",
     help: "Select all the tools you’d like to explore first.",
     options: [
-      "Website builder",
-      "Social media tools",
       "Quotes & invoices",
       "Income, expense & transaction tracking",
       "Client management",
@@ -114,14 +112,6 @@ const QUESTIONS: QuestionnaireQuestion[] = [
 ];
 
 const TOOL_INFO: Record<string, { title: string; description: string }> = {
-  "Website builder": {
-    title: "Website builder",
-    description: "Start with a clear description of your business, your services and how customers can contact you.",
-  },
-  "Social media tools": {
-    title: "Social media tools",
-    description: "Plan useful posts around customer questions, your work and a clear next step.",
-  },
   "Quotes & invoices": {
     title: "Quotes & invoices",
     description: "Prepare a professional quote or invoice and organise the details for your next billing task.",
@@ -141,7 +131,7 @@ const TOOL_INFO: Record<string, { title: string; description: string }> = {
 };
 
 const CHALLENGE_TO_TOOL = [
-  "Website builder",
+  undefined,
   "Income, expense & transaction tracking",
   "Quotes & invoices",
   "Client management",
@@ -149,8 +139,8 @@ const CHALLENGE_TO_TOOL = [
 ];
 
 const GOAL_TO_TOOL = [
-  "Website builder",
-  "Social media tools",
+  undefined,
+  undefined,
   "Quotes & invoices",
   "Client management",
   "Payroll, leave & HR",
@@ -208,7 +198,7 @@ export default function BusinessQuestionnairePage() {
       .filter(Boolean);
     const fallback =
       selectedValues("team").includes("Just me")
-        ? ["Client management", "Quotes & invoices", "Website builder"]
+        ? ["Client management", "Quotes & invoices"]
         : ["Payroll, leave & HR", "Client management", "Quotes & invoices"];
     const keys = [
       ...selectedValues("priority"),

@@ -6,9 +6,7 @@ import {
   Building2,
   Check,
   CheckCircle2,
-  Globe,
   Loader2,
-  Smartphone,
   Sparkles,
   Users,
   Wallet,
@@ -17,18 +15,6 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 
 const MODULES = [
-  {
-    icon: Globe,
-    name: "Web Builder",
-    description: "Create a professional online presence",
-    color: "from-sky-500 to-cyan-500",
-  },
-  {
-    icon: Smartphone,
-    name: "Design Studio",
-    description: "Plan and publish polished posts",
-    color: "from-violet-500 to-fuchsia-500",
-  },
   {
     icon: Wallet,
     name: "Transactions & Operations",

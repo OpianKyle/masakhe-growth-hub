@@ -129,7 +129,7 @@ export default function RegisterPage() {
     <div className="min-h-screen flex">
       <Helmet>
         <title>Create Your Free Account | Masakhe SMME Platform</title>
-        <meta name="description" content="Create your account. Register your South African SMME on Masakhe — website builder, invoicing, payroll & social media in one place." />
+        <meta name="description" content="Create your account. Register your South African SMME on Masakhe — invoicing, payroll, clients, and financial tools in one place." />
         <link rel="canonical" href="https://masakheportal.co.za/register" />
       </Helmet>
 
@@ -154,17 +154,15 @@ export default function RegisterPage() {
               Everything your<br />business needs
             </h2>
             <p className="text-white/55 text-base leading-relaxed">
-              One platform to manage your website, invoices, payroll, clients, and social media — built for South African SMMEs.
+              One platform to manage invoicing, payroll, clients, and finances — built for South African SMMEs.
             </p>
           </div>
 
           <div className="space-y-3">
             {[
-              "AI website builder — go live in minutes",
               "Invoicing & quotes with 6 PDF templates",
               "Payroll management & payslip generation",
               "Client management (CRM) built-in",
-              "Social media scheduling & publishing",
               "Financial transaction tracking",
             ].map(feat => (
               <div key={feat} className="flex items-center gap-3">

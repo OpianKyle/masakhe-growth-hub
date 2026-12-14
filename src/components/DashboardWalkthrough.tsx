@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { X, ArrowRight, ArrowLeft, LayoutDashboard, Globe, Wallet, Receipt, ClipboardCheck, Smartphone, Settings } from "lucide-react";
+import { X, ArrowRight, ArrowLeft, LayoutDashboard, Wallet, Receipt, ClipboardCheck, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const STORAGE_KEY = "masakhe_walkthrough_done";
@@ -12,20 +12,6 @@ const steps = [
     icon: LayoutDashboard,
     path: "/dashboard",
     color: "bg-primary",
-  },
-  {
-    title: "Website Builder",
-    description: "Create a professional website for your business in minutes. Choose a template, add your content, and go live instantly.",
-    icon: Globe,
-    path: "/dashboard/website",
-    color: "bg-sa-green",
-  },
-  {
-    title: "Design Studio",
-    description: "Manage all your social media platforms from one place. Schedule posts, track engagement, and grow your audience.",
-    icon: Smartphone,
-    path: "/dashboard/social",
-    color: "bg-pink-600",
   },
   {
     title: "Financial Tracking",

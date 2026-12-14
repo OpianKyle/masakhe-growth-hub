@@ -1,21 +1,18 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate, Routes, Route, Navigate } from "react-router-dom";
 import {
-  LayoutDashboard, Globe, Smartphone, Megaphone, Receipt,
+  LayoutDashboard, Megaphone, Receipt,
   Settings, ChevronLeft, ChevronRight, ChevronDown, Search, LogOut,
   Shield, Wallet, FileText, Lock,
-  BookOpen, HandCoins, Building2, Send, Car, Users, UserCheck, ArrowLeftRight, Banknote, CalendarDays, Award, Linkedin, MessageCircle, Sparkles, Package, Briefcase
+  BookOpen, HandCoins, Building2, Send, Car, Users, UserCheck, ArrowLeftRight, Banknote, CalendarDays, Award, MessageCircle, Sparkles, Package, Briefcase
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import NotificationDropdown from "@/components/NotificationDropdown";
 import { useAuth } from "@/contexts/AuthContext";
-import WebsiteHub from "./WebsiteHub";
 import FinancePage from "./FinancePage";
 import AccountingPage from "./AccountingPage";
 import InvoicesPage from "./InvoicesPage";
 import GrantReadinessPage from "./GrantReadinessPage";
-import SocialHub from "./social/SocialHub";
-import BizConnectHub from "./bizconnect/BizConnectHub";
 import SettingsPage from "./SettingsPage";
 import DashboardOverview from "./DashboardOverview";
 import TendersPage from "./TendersPage";
@@ -74,9 +71,6 @@ const isGroup = (item: NavItem): item is NavGroup => "groupId" in item;
 
 const baseNavItems: NavItem[] = [
   { icon: LayoutDashboard, label: "Overview", path: "/dashboard", perm: "overview" },
-  { icon: Globe, label: "Website Builder", path: "/website-builder", perm: "website", openNewTab: true },
-  { icon: Smartphone, label: "Design Studio", path: "/social-hub", perm: "social", openNewTab: true },
-  { icon: Linkedin, label: "Biz Connect", path: "/dashboard/biz-connect", perm: "biz_connect" },
   {
     icon: Wallet,
     label: "Transactions",
@@ -163,21 +157,18 @@ export default function DashboardPage() {
   const isMtnClient = !!user?.is_mtn_client;
   const isNexoClient = !!user?.is_nexo_client;
 
-  const NEXO_HIDDEN_LABELS = ["Website Builder", "Design Studio", "Biz Connect"];
   const navItems: NavItem[] = filterForTeamMember([
     ...baseNavItems.slice(0, 5),
     ...(hasShowroomSite ? [{ icon: Car, label: "Vehicles", path: "/dashboard/vehicles", perm: "website" } as NavSingle] : []),
     ...(hasBrokerageSite ? [{ icon: Users, label: "Leads", path: "/dashboard/leads", perm: "website" } as NavSingle] : []),
     ...baseNavItems.slice(5),
-  ]).filter(item => !isNexoClient || !(!isGroup(item) && NEXO_HIDDEN_LABELS.includes((item as NavSingle).label)));
+  ]);
 
   const allPaths: { label: string; path: string }[] = navItems.flatMap(item =>
     isGroup(item) ? item.children.map(c => ({ label: c.label, path: c.path })) : [{ label: item.label, path: item.path }]
   );
 
   const getPageTitle = () => {
-    if (location.pathname.startsWith("/dashboard/social")) return "Design Studio";
-    if (location.pathname.startsWith("/dashboard/biz-connect")) return "Biz Connect";
     const match = allPaths.find(p =>
       p.path === "/dashboard" ? location.pathname === "/dashboard" : location.pathname.startsWith(p.path)
     );
@@ -674,9 +665,9 @@ export default function DashboardPage() {
         <div className="flex-1 overflow-auto min-h-0 relative mobile-hscroll">
           <Routes>
             <Route index element={<DashboardOverview />} />
-            <Route path="website/*" element={<WebsiteHub />} />
-            <Route path="social/*" element={<SocialHub />} />
-            <Route path="biz-connect/*" element={<BizConnectHub />} />
+            <Route path="website/*" element={<Navigate to="/dashboard" replace />} />
+            <Route path="social/*" element={<Navigate to="/dashboard" replace />} />
+            <Route path="biz-connect/*" element={<Navigate to="/dashboard" replace />} />
             <Route path="finance" element={<FinancePage />} />
             <Route path="accounting" element={<AccountingPage />} />
             <Route path="invoices" element={<InvoicesPage />} />

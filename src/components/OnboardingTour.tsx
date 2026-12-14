@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import {
-  Globe, Megaphone, Receipt, Users, Wallet, Banknote,
+  Receipt, Users, Wallet, Banknote,
   CheckCircle2, ArrowRight, ArrowLeft, X, Building2, Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -16,30 +16,6 @@ interface Step {
 }
 
 const STEPS: Step[] = [
-  {
-    icon: Globe,
-    color: "text-blue-600",
-    bg: "bg-blue-50 dark:bg-blue-950/40",
-    title: "Website Builder",
-    subtitle: "Go live in minutes with a professional website.",
-    bullets: [
-      "44+ industry-specific templates",
-      "AI-powered content generation",
-      "Custom domain & instant publishing",
-    ],
-  },
-  {
-    icon: Megaphone,
-    color: "text-pink-600",
-    bg: "bg-pink-50 dark:bg-pink-950/40",
-    title: "Design Studio",
-    subtitle: "Schedule and publish across all your social platforms.",
-    bullets: [
-      "Facebook, Instagram & LinkedIn",
-      "Post scheduling & queue management",
-      "AI-generated captions & hashtags",
-    ],
-  },
   {
     icon: Receipt,
     color: "text-indigo-600",

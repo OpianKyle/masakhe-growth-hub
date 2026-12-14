@@ -985,7 +985,6 @@ function ProfileTab({ franchise, totalClients, activeClients }: any) {
                   "Client Management",
                   "Business Analytics",
                   "Inventory Control",
-                  "Design Studio",
                   "POPIA Compliance",
                 ].map(f => (
                   <div key={f} className="flex items-center gap-2.5">
