@@ -23,3 +23,18 @@ id = "0LnzGpGsFGqh0KB0Henza"
 uri = "file://public/uploads/help-images/help-centre-banner.png"
 type = "image"
 title = "Help Centre Banner"
+logical_id = "0db04f24-04c3-4121-93b0-8cfdbc6355b9"
+
+[[outputs]]
+id = "Bd4oRfUGHoavpG4r_DzEm"
+uri = "file://generated-artifacts/bizconnect-source.zip"
+type = "unspecified"
+title = "BizConnect source ZIP"
+description = "A 34-file source bundle with the BizConnect screen, shared social modules, Express handlers, and integration notes. It requires auth, database, API, styling, and OAuth wiring in the destination app."
+logical_id = "dc1f652e-ba82-43b9-8e40-dfcaa4770f8a"
+content_hash = "sha256:6ab19555be7bb54d04050dc5ce08bb2cf600dd70549e654d974d4132b0ff5884"
+size = 61364
+mtime_ms = 1797241421858
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:5df94ceb-e5b9-4cde-bcd7-29aea49a03a8/dc1f652e-ba82-43b9-8e40-dfcaa4770f8a/58142c67-d8cd-45a8-9427-81ba457ef919"
+storage_version_token = "1797241448110813"
+content_type = "application/octet-stream"
